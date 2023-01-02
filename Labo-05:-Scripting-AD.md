@@ -1,27 +1,27 @@
 Autheur(s) : Morgan HOLSTERS, Gregory FALLA
 
 ### Prérequis: 
-[ x ] - Votre Domain Controller mis en place lors du TP précédent
-[ x ] - Un poste qui représente le poste de l’administrateur. Vous pouvez soit prendre le CentOS déployé pour tester le vMotion dans votre cluster ESXi, soit le Windows utilisé pour tester votre Active Directory.
+[ x ] - Votre Domain Controller mis en place lors du TP précédent  
+[ x ] - Un poste qui représente le poste de l’administrateur. Vous pouvez soit prendre le CentOS déployé pour tester le vMotion dans votre cluster ESXi, soit le Windows utilisé pour tester votre Active Directory.  
 
 ### Choix technologiques:
-[ ] - Python
-[ x ] - Powershell
+[ ] - Python  
+[ x ] - Powershell  
 
 ### Avancement:
 [ ] - Sur base d’un CSV dont vous définissez et documentez la structure, créer
-automatiquement des comptes utilisateurs Active Directory
+automatiquement des comptes utilisateurs Active Directory  
 [ ] - Sur base d’un CSV dont vous définissez et documentez la structure, désactiver
-automatiquement des comptes utilisateurs AD
+automatiquement des comptes utilisateurs AD  
 [ ] - Débloquer facilement le compte d’un utilisateur ayant dépassé le nombre de
-tentatives de login erroné
+tentatives de login erroné  
 [ ] - Sur base d’un CSV dont vous définissez et documentez la structure, modifier
-automatiquement des informations sur des comptes utilisateur
+automatiquement des informations sur des comptes utilisateur  
 
 ### Automatisations:
 [ ] - Créez une tâche automatisée sur votre serveur pour que le script de création des utilisateurs
 tourne automatiquement toutes les heures. Ce script devra automatiquement récupérer le
-CSV à un emplacement défini par vos soins et créer les utilisateurs définis par ce CSV.
+CSV à un emplacement défini par vos soins et créer les utilisateurs définis par ce CSV.  
 
 
 # Sources:
