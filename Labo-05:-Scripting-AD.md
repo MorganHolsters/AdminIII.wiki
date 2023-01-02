@@ -26,6 +26,17 @@ CSV à un emplacement défini par vos soins et créer les utilisateurs définis 
 # Scripts:
 ## Création compte utilisateurs:
 ### Préambule:
+* Parametres utiles :
+> 1. `-Name ` Max 20 Char, Utiliser pour s'identifier dans l'AD
+> 2. `-Password` Mot de passe – fourni avec une chaîne sécurisée
+> 3. `-Description` Descriptif du compte
+> 4. `-AccountExpires` Objet DateTime lorsque le compte expire
+> 5. `-AccountNeverExpires` Le compte n'expire pas
+> 6. `-Disabled` Crée le compte comme désactivé
+> 7. `-FullName` Le nom d'affichage du compte
+> 8. `-PasswordNeverExpires` Le mot de passe n'expire pas
+> 9. `-UserMayNotChangePassword` L'utilisateur ne peut pas changer le mot de passe
+> 10. `tbd` tbd
 ### Code:
 ### Explication:
 ## Désactivation compte utilisateurs:
@@ -46,3 +57,5 @@ CSV à un emplacement défini par vos soins et créer les utilisateurs définis 
 * https://social.technet.microsoft.com/wiki/contents/articles/12031.active-directory-powershell-ad-module-properties.aspx
 * https://openclassrooms.com/fr/courses/6344196-planifiez-vos-taches-avec-des-scripts-powershell-sur-windows-server/6527998-automatisez-la-configuration-d-active-directory-avec-powershell
 * https://www.it-connect.fr/cours/administrer-active-directory-avec-powershell/
+* https://lazyadmin.nl/powershell/create-local-user/#:~:text=To%20create%20a%20new%20local%20user%20we%20are%20going%20to,an%20account%20without%20a%20password.&text=This%20small%20PowerShell%20script%20will,created%20with%20the%20given%20password.
+
