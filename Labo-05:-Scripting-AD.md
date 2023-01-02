@@ -25,11 +25,7 @@ CSV à un emplacement défini par vos soins et créer les utilisateurs définis 
 
 
 # Sources:
-* https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2
-008-R2-and-2008/ee617195(v=technet.10)
-* https://social.technet.microsoft.com/wiki/contents/articles/12031.active-directory-pow
-ershell-ad-module-properties.aspx
-* https://openclassrooms.com/fr/courses/6344196-planifiez-vos-taches-avec-des-script
-s-powershell-sur-windows-server/6527998-automatisez-la-configuration-d-active-dire
-ctory-avec-powershell
+* https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/ee617195(v=technet.10)
+* https://social.technet.microsoft.com/wiki/contents/articles/12031.active-directory-powershell-ad-module-properties.aspx
+* https://openclassrooms.com/fr/courses/6344196-planifiez-vos-taches-avec-des-scripts-powershell-sur-windows-server/6527998-automatisez-la-configuration-d-active-directory-avec-powershell
 * https://www.it-connect.fr/cours/administrer-active-directory-avec-powershell/
