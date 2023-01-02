@@ -91,7 +91,8 @@ $password = Read-Host -AsSecureString
 Write-Log -message "#########"
 Write-Log -message "$env:COMPUTERNAME - Create local user account"
 Create-LocalUser
-Write-Log -message "#########" ```
+Write-Log -message "#########" 
+```
 
 ### Explication:
 ## Désactivation compte utilisateurs:
