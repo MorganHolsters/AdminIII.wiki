@@ -1,4 +1,4 @@
-Autheur(s) : Morgan HOLSTERS, Gregory FALLA
+Autheur(s) : Morgan HOLSTERS
 
 ### Prérequis: 
 - [x] - Votre Domain Controller mis en place lors du TP précédent  
