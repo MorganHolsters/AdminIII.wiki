@@ -1,12 +1,12 @@
 Autheur(s) : Morgan HOLSTERS, Gregory FALLA
 
 ### Prérequis: 
-[*] - Votre Domain Controller mis en place lors du TP précédent
-[*] - Un poste qui représente le poste de l’administrateur. Vous pouvez soit prendre le CentOS déployé pour tester le vMotion dans votre cluster ESXi, soit le Windows utilisé pour tester votre Active Directory.
+[x] - Votre Domain Controller mis en place lors du TP précédent
+[x] - Un poste qui représente le poste de l’administrateur. Vous pouvez soit prendre le CentOS déployé pour tester le vMotion dans votre cluster ESXi, soit le Windows utilisé pour tester votre Active Directory.
 
 ### Choix technologiques:
 [] - Python
-[*] - Powershell
+[x] - Powershell
 
 ### Avancement:
 [] - Sur base d’un CSV dont vous définissez et documentez la structure, créer
