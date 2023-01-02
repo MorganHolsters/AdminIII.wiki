@@ -39,7 +39,7 @@ CSV à un emplacement défini par vos soins et créer les utilisateurs définis 
 > 9. `-PasswordNeverExpires` Le mot de passe n'expire pas
 > 10. `-UserMayNotChangePassword` L'utilisateur ne peut pas changer le mot de passe
 > 12. `-Path` Ex. "OU=Managers,DC=enterprise,DC=com"
-> 13. ``
+> 13. `-AccountPassword` 
 > 14. ``
 > 15. ``
 > 16. ``
@@ -47,6 +47,53 @@ CSV à un emplacement défini par vos soins et créer les utilisateurs définis 
 > 18. ``
 
 ### Code:
+1. Script to create a local user
+`
+<#
+.SYNOPSIS
+  Create local user acc
+.DESCRIPTION
+  Creates a local user account. Requires RunAsAdministrator permissions to run
+.OUTPUTS
+  none
+#>
+# Configuration
+$username = ""   # UserName
+$fullName = "" # Full name
+$logFile = "\\path\path\log.txt"
+Function Write-Log {
+  param(
+      [Parameter(Mandatory = $true)][string] $message,
+      [Parameter(Mandatory = $false)]
+      [ValidateSet("INFO","WARN","ERROR")]
+      [string] $level = "INFO"
+  )
+  # Create timestamp
+  $timestamp = (Get-Date).toString("yyyy/MM/dd HH:mm:ss")
+  # Append content to log file
+  Add-Content -Path $logFile -Value "$timestamp [$level] - $message"
+}
+Function Create-LocalUser {
+    process {
+      try {
+        New-LocalUser "$username" -Password $password -FullName "$fullname" -Description "local user" -ErrorAction stop
+        Write-Log -message "$username local user created"
+        # Add new user to administrator group
+        Add-LocalGroupMember -Group "Users" -Member "$username" -ErrorAction stop
+        Write-Log -message "$username added to the local users group"
+      }catch{
+        Write-log -message "Creating local account failed" -level "ERROR"
+      }
+    }    
+}
+# Enter the password
+Write-Host "Enter the password for the local user account" -ForegroundColor Cyan
+$password = Read-Host -AsSecureString
+Write-Log -message "#########"
+Write-Log -message "$env:COMPUTERNAME - Create local user account"
+Create-LocalUser
+Write-Log -message "#########"
+`
 ### Explication:
 ## Désactivation compte utilisateurs:
 ### Préambule:
