@@ -48,8 +48,7 @@ CSV à un emplacement défini par vos soins et créer les utilisateurs définis 
 
 ### Code:
 1. Script to create a local user
-`
-<#
+```<#
 .SYNOPSIS
   Create local user acc
 .DESCRIPTION
@@ -92,8 +91,8 @@ $password = Read-Host -AsSecureString
 Write-Log -message "#########"
 Write-Log -message "$env:COMPUTERNAME - Create local user account"
 Create-LocalUser
-Write-Log -message "#########"
-`
+Write-Log -message "#########"```
+
 ### Explication:
 ## Désactivation compte utilisateurs:
 ### Préambule:
