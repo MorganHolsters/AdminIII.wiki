@@ -23,6 +23,11 @@ automatiquement des informations sur des comptes utilisateur
 tourne automatiquement toutes les heures. Ce script devra automatiquement récupérer le
 CSV à un emplacement défini par vos soins et créer les utilisateurs définis par ce CSV.  
 
+# Scripts:
+## Création compte utilisateurs:
+## Désactivation compte utilisateurs:
+## Déblocage de compte utilisateurs:
+## Modification compte utilisateurs:
 
 # Sources:
 * https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/ee617195(v=technet.10)
