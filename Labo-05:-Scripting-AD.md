@@ -25,9 +25,21 @@ CSV à un emplacement défini par vos soins et créer les utilisateurs définis 
 
 # Scripts:
 ## Création compte utilisateurs:
+### Préambule:
+### Code:
+### Explication:
 ## Désactivation compte utilisateurs:
+### Préambule:
+### Code:
+### Explication:
 ## Déblocage de compte utilisateurs:
+### Préambule:
+### Code:
+### Explication:
 ## Modification compte utilisateurs:
+### Préambule:
+### Code:
+### Explication:
 
 # Sources:
 * https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/ee617195(v=technet.10)
