@@ -10,7 +10,7 @@ Autheur(s) : Morgan HOLSTERS
 - [x] - Powershell  
 
 ### Avancement:
-- [ ] - Sur base d’un CSV dont vous définissez et documentez la structure, créer
+- [x ] - Sur base d’un CSV dont vous définissez et documentez la structure, créer
 automatiquement des comptes utilisateurs Active Directory  
 - [ ] - Sur base d’un CSV dont vous définissez et documentez la structure, désactiver
 automatiquement des comptes utilisateurs AD  
@@ -52,10 +52,10 @@ CSV à un emplacement défini par vos soins et créer les utilisateurs définis 
 1. Script to create a local user
 ```<#
 .SYNOPSIS
-  Create local user account based on CSV file with headers "Username", "Name", "GivenName", "Surname", "DisplayName", "Email", "OU", and "Password".
+  Create AD account based on CSV file with headers "Username", "Name", "GivenName", "Surname", "DisplayName", "Email", "OU", and "Password".
   The file path has to be "C:\path\to\" and named "Users2Add.csv" (case sensitive)
 .DESCRIPTION
-  Creates a local user account. Requires RunAsAdministrator permissions to run
+  Creates a AD account. Requires RunAsAdministrator permissions to run
 .OUTPUTS
   If username has been created without errors : 
 #>
@@ -88,6 +88,37 @@ Note: The above script assumes that the CSV file has columns with headers named 
 ## Désactivation compte utilisateurs:
 ### Préambule:
 ### Code:
+```
+<#
+.SYNOPSIS
+  Disable accounts based on CSV file with header "Username".
+  The file path has to be "C:\path\to\" and named "Users2Disable.csv" (case sensitive)
+.DESCRIPTION
+  Disables an AD account. Requires RunAsAdministrator permissions to run
+.OUTPUTS
+  IF user has been disabled or IF username not found or is already disabled 
+#>
+
+# Import
+$users = Import-Csv C:\path\to\Users2Disable.csv
+
+#Loop through the data in the variable and use the Get-ADUser cmdlet to retrieve the user object for each username. Then, use the Set-ADUser cmdlet to disable the user account if it is not already disabled. 
+
+foreach ($user in $users)
+{
+    $username = $user.Username
+    $ADUser = Get-ADUser -Filter "SamAccountName -eq '$username'" -Properties Enabled
+    if ($ADUser.Enabled -eq $true)
+    {
+        Set-ADUser -Identity $ADUser -Enabled $false
+        Write-Output "User $username has been disabled"
+    }
+    else
+    {
+        Write-Output "Error: either $username was not found or it is already disabled"
+    }
+}
+```
 ### Explication:
 ## Déblocage de compte utilisateurs:
 ### Préambule:
