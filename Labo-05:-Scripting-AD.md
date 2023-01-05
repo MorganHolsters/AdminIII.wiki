@@ -56,42 +56,50 @@ CSV à un emplacement défini par vos soins et créer les utilisateurs définis 
 .OUTPUTS
   none
 #>
+# Import 
+Import-Module ActiveDirectory
+
+# Files
+$CSVFile = "drive:\path\AddUsers.csv"
+$CSVData = Import-CSV -Path $CSVFile -Delimiter ";" -Encoding UTF8
 # Configuration
-$username = ""   # UserName
-$fullName = "" # Full name
-$logFile = "\\path\path\log.txt"
-Function Write-Log {
-  param(
-      [Parameter(Mandatory = $true)][string] $message,
-      [Parameter(Mandatory = $false)]
-      [ValidateSet("INFO","WARN","ERROR")]
-      [string] $level = "INFO"
-  )
-  # Create timestamp
-  $timestamp = (Get-Date).toString("yyyy/MM/dd HH:mm:ss")
-  # Append content to log file
-  Add-Content -Path $logFile -Value "$timestamp [$level] - $message"
+<#
+https://www.tutorialspoint.com/powershell/if_else_statement_in_powershell.htm
+if(Boolean_expression) {
+   // Executes when the Boolean expression is true
+}else {
+   // Executes when the Boolean expression is false
 }
-Function Create-LocalUser {
-    process {
-      try {
-        New-LocalUser "$username" -Password $password -FullName "$fullname" -Description "local user" -ErrorAction stop
-        Write-Log -message "$username local user created"
-        # Add new user to administrator group
-        Add-LocalGroupMember -Group "Users" -Member "$username" -ErrorAction stop
-        Write-Log -message "$username added to the local users group"
-      }catch{
-        Write-log -message "Creating local account failed" -level "ERROR"
-      }
-    }    
+#>
+
+Foreach($User in $CSVData){
+    $UserUsername = $User.Username
+    $UserFN = $User.FN
+    $UserLN = $User.LN
+    $UserPassword = $User.Password
+
+   if (Get-ADUser -Filter {SamAccountName -eq $UserUsername})
+   {
+      # Used as a check to avoid creating a user that is already present. Admin can then change those usernames and re-launch the script
+      Write-Warning "The username $UserUsername is already present in the Active Directory listing. User has not been created"
+   }
+   else
+   {
+             # Création de l'utilisateur
+             New-ADUser -Name "$UserLN $UserFN" `
+                    -DisplayName "$UserLN $UserFN" `
+                    -GivenName $UserFN `
+                    -Surname $UserLN `
+                    -SamAccountName $UserUsername `
+                    -Path "OU=utilisateurs,DC=xxx,DC=lab" `
+                    -AccountPassword(ConvertTo-SecureString $UserPassword -AsPlainText -Force) `
+                    -ChangePasswordAtLogon $true `
+                    -PasswordNeverExpires $true `
+                    -Enabled $true
+
+        Write-Output "Création de l'utilisateur : $UserUsername ($UserLN $UserFN)"
+   }
 }
-# Enter the password
-Write-Host "Enter the password for the local user account" -ForegroundColor Cyan
-$password = Read-Host -AsSecureString
-Write-Log -message "#########"
-Write-Log -message "$env:COMPUTERNAME - Create local user account"
-Create-LocalUser
-Write-Log -message "#########" 
 ```
 
 ### Explication:
