@@ -10,7 +10,7 @@ Autheur(s) : Morgan HOLSTERS
 - [x] - Powershell  
 
 ### Avancement:
-- [x ] - Sur base d’un CSV dont vous définissez et documentez la structure, créer
+- [x] - Sur base d’un CSV dont vous définissez et documentez la structure, créer
 automatiquement des comptes utilisateurs Active Directory  
 - [ ] - Sur base d’un CSV dont vous définissez et documentez la structure, désactiver
 automatiquement des comptes utilisateurs AD  
