@@ -45,63 +45,45 @@ CSV à un emplacement défini par vos soins et créer les utilisateurs définis 
 > 16. ``
 > 17. ``
 > 18. ``
+* Configuration du fichier CSV :
+"Username", "Name", "GivenName", "Surname", "DisplayName", "Email", "OU", and "Password"
 
 ### Code:
 1. Script to create a local user
 ```<#
 .SYNOPSIS
-  Create local user acc
+  Create local user account based on CSV file with headers "Username", "Name", "GivenName", "Surname", "DisplayName", "Email", "OU", and "Password".
+  The file path has to be "C:\path\to\" and named "Users2Add.csv" (case sensitive)
 .DESCRIPTION
   Creates a local user account. Requires RunAsAdministrator permissions to run
 .OUTPUTS
-  none
+  If username has been created without errors : 
 #>
 # Import 
 Import-Module ActiveDirectory
 
-# Files
-$CSVFile = "drive:\path\AddUsers.csv"
-$CSVData = Import-CSV -Path $CSVFile -Delimiter ";" -Encoding UTF8
-# Configuration
+#Use the Import-Csv cmdlet to read the CSV file and store the data in a variable.
+$users = Import-Csv C:\path\to\Users2Add.csv
+
+# Loop through the data in the variable and use the New-ADUser cmdlet to create a new user account for each record.
+foreach ($user in $users)
+{
+    $username = $user.Username
+    if (!(Get-ADUser -Filter "SamAccountName -eq '$username'"))
+    {
+        New-ADUser -SamAccountName $username -Name $user.Name -GivenName $user.GivenName -Surname $user.Surname -DisplayName $user.DisplayName -EmailAddress $user.Email -OrganizationalUnit $user.OU -Enabled $true -AccountPassword (ConvertTo-SecureString $user.Password -AsPlainText -Force) -ChangePasswordAtLogon $false
+        Write-Output "User Created successfully : $username ($user.Name $user.Surname)
+    }
+    else
+    {
+        Write-Warning "The username: $username already exists. Please find a new one for this user: $user.Surname $user.GivenName
+    }
+}
 <#
-https://www.tutorialspoint.com/powershell/if_else_statement_in_powershell.htm
-if(Boolean_expression) {
-   // Executes when the Boolean expression is true
-}else {
-   // Executes when the Boolean expression is false
-}
+The user accounts will be created based on the data in the CSV file.
+Note: The above script assumes that the CSV file has columns with headers named "Username", "Name", "GivenName", "Surname", "DisplayName", "Email", "OU", and "Password". 
 #>
-
-Foreach($User in $CSVData){
-    $UserUsername = $User.Username
-    $UserFN = $User.FN
-    $UserLN = $User.LN
-    $UserPassword = $User.Password
-
-   if (Get-ADUser -Filter {SamAccountName -eq $UserUsername})
-   {
-      # Used as a check to avoid creating a user that is already present. Admin can then change those usernames and re-launch the script
-      Write-Warning "The username $UserUsername is already present in the Active Directory listing. User has not been created"
-   }
-   else
-   {
-             # Création de l'utilisateur
-             New-ADUser -Name "$UserLN $UserFN" `
-                    -DisplayName "$UserLN $UserFN" `
-                    -GivenName $UserFN `
-                    -Surname $UserLN `
-                    -SamAccountName $UserUsername `
-                    -Path "OU=utilisateurs,DC=xxx,DC=lab" `
-                    -AccountPassword(ConvertTo-SecureString $UserPassword -AsPlainText -Force) `
-                    -ChangePasswordAtLogon $true `
-                    -PasswordNeverExpires $true `
-                    -Enabled $true
-
-        Write-Output "Création de l'utilisateur : $UserUsername ($UserLN $UserFN)"
-   }
-}
 ```
-
 ### Explication:
 ## Désactivation compte utilisateurs:
 ### Préambule:
