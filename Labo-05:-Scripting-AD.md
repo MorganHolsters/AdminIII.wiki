@@ -12,9 +12,9 @@ Autheur(s) : Morgan HOLSTERS
 ### Avancement:
 - [x] - Sur base d’un CSV dont vous définissez et documentez la structure, créer
 automatiquement des comptes utilisateurs Active Directory  
-- [ ] - Sur base d’un CSV dont vous définissez et documentez la structure, désactiver
+- [x] - Sur base d’un CSV dont vous définissez et documentez la structure, désactiver
 automatiquement des comptes utilisateurs AD  
-- [ ] - Débloquer facilement le compte d’un utilisateur ayant dépassé le nombre de
+- [x] - Débloquer facilement le compte d’un utilisateur ayant dépassé le nombre de
 tentatives de login erroné  
 - [ ] - Sur base d’un CSV dont vous définissez et documentez la structure, modifier
 automatiquement des informations sur des comptes utilisateur  
@@ -53,17 +53,18 @@ CSV à un emplacement défini par vos soins et créer les utilisateurs définis 
 ```<#
 .SYNOPSIS
   Create AD account based on CSV file with headers "Username", "Name", "GivenName", "Surname", "DisplayName", "Email", "OU", and "Password".
-  The file path has to be "C:\path\to\" and named "Users2Add.csv" (case sensitive)
+  The file path has to be "C:\ps\files\" and named "Users2Add.csv" (case sensitive)
 .DESCRIPTION
   Creates a AD account. Requires RunAsAdministrator permissions to run
 .OUTPUTS
-  If username has been created without errors : 
+  1. If username has been created without errors : User Created successfully
+  2. If username exists : The username already exists + no account creation
 #>
 # Import 
 Import-Module ActiveDirectory
 
 #Use the Import-Csv cmdlet to read the CSV file and store the data in a variable.
-$users = Import-Csv C:\path\to\Users2Add.csv
+$users = Import-Csv C:\ps\files\Users2Add.csv
 
 # Loop through the data in the variable and use the New-ADUser cmdlet to create a new user account for each record.
 foreach ($user in $users)
@@ -80,7 +81,6 @@ foreach ($user in $users)
     }
 }
 <#
-The user accounts will be created based on the data in the CSV file.
 Note: The above script assumes that the CSV file has columns with headers named "Username", "Name", "GivenName", "Surname", "DisplayName", "Email", "OU", and "Password". 
 #>
 ```
@@ -92,7 +92,7 @@ Note: The above script assumes that the CSV file has columns with headers named 
 <#
 .SYNOPSIS
   Disable accounts based on CSV file with header "Username".
-  The file path has to be "C:\path\to\" and named "Users2Disable.csv" (case sensitive)
+  The file path has to be "C:\ps\files\" and named "Users2Disable.csv" (case sensitive)
 .DESCRIPTION
   Disables an AD account. Requires RunAsAdministrator permissions to run
 .OUTPUTS
@@ -100,10 +100,10 @@ Note: The above script assumes that the CSV file has columns with headers named 
 #>
 
 # Import
-$users = Import-Csv C:\path\to\Users2Disable.csv
+Import-Module ActiveDirectory
+$users = Import-Csv C:\ps\files\Users2Disable.csv
 
 #Loop through the data in the variable and use the Get-ADUser cmdlet to retrieve the user object for each username. Then, use the Set-ADUser cmdlet to disable the user account if it is not already disabled. 
-
 foreach ($user in $users)
 {
     $username = $user.Username
@@ -118,12 +118,48 @@ foreach ($user in $users)
         Write-Output "Error: either $username was not found or it is already disabled"
     }
 }
+<#
+Note: The above script assumes that the CSV file has a column with a header named "Username". 
+#>
 ```
 ### Explication:
 ## Déblocage de compte utilisateurs:
 ### Préambule:
 ### Code:
+```
+<#
+.SYNOPSIS
+  Unlock accounts based on CSV file with header "Username".
+  The file path has to be "C:\ps\files\" and named "Users2Unlock.csv" (case sensitive)
+.DESCRIPTION
+  Unlocks an AD account that is locked due to too many failed login attempts. Requires RunAsAdministrator permissions to run
+.OUTPUTS
+  If the operation is successful, it displays a success message with the username that was unlocked. Otherwise, it displays an error message with the username.
+#>
+
+# Import the user names from the CSV file
+Import-Module ActiveDirectory
+$users = Import-Csv -Path 'C:\ps\files\users.csv'
+
+# Loop through each user in the CSV file
+foreach ($user in $users) {
+    $username = $user.Username
+
+    # Unblock the user account
+    try {
+        Unlock-ADAccount -Identity $username
+        Write-Host "Successfully unlocked user account: $username"
+    } catch {
+        Write-Host "Error unlocking user account: $username"
+    }
+}
+
+<#
+Note: The above script assumes that the CSV file has a column with a header named "Username". 
+#>
+```
 ### Explication:
+Ce script lit les noms d'utilisateur à partir d'un fichier CSV situé dans C:\ps\files\Users2Unlock.csv. Le fichier CSV doit contenir une colonne nommée "Username" qui contient les noms d'utilisateur dans l'AD et reactive les comptes bloqués. Le script parcourt ensuite chaque utilisateur dans le fichier CSV et utilise l'applet de commande Unlock-ADAccount pour déverrouiller le compte d'utilisateur. Si l'exécution de l'applet de commande réussit, elle affiche un message de réussite ; sinon, il affiche un message d'erreur  
 ## Modification compte utilisateurs:
 ### Préambule:
 ### Code:
