@@ -159,7 +159,7 @@ Note: The above script assumes that the CSV file has a column with a header name
 #>
 ```
 ### Explication:
-Ce script lit les noms d'utilisateur à partir d'un fichier CSV situé dans C:\ps\files\Users2Unlock.csv. Le fichier CSV doit contenir une colonne nommée "Username" qui contient les noms d'utilisateur dans l'AD et reactive les comptes bloqués. Le script parcourt ensuite chaque utilisateur dans le fichier CSV et utilise l'applet de commande Unlock-ADAccount pour déverrouiller le compte d'utilisateur. Si l'exécution de l'applet de commande réussit, elle affiche un message de réussite ; sinon, il affiche un message d'erreur  
+Ce script lit les noms d'utilisateur à partir d'un fichier CSV situé dans `C:\ps\files\Users2Unlock.csv`. Le fichier CSV doit contenir une colonne nommée "Username" qui contient les noms d'utilisateur dans l'AD et reactive les comptes bloqués. Le script parcourt ensuite chaque utilisateur dans le fichier CSV et utilise l'applet de commande `Unlock-ADAccount` pour déverrouiller le compte d'utilisateur. Si l'exécution de l'applet de commande réussit, elle affiche un message de réussite ; sinon, il affiche un message d'erreur  
 ## Modification compte utilisateurs:
 ### Préambule:
 ### Code:
