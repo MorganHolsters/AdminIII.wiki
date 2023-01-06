@@ -139,7 +139,7 @@ Note: The above script assumes that the CSV file has a column with a header name
 
 # Import the user names from the CSV file
 Import-Module ActiveDirectory
-$users = Import-Csv -Path 'C:\ps\files\users.csv'
+$users = Import-Csv -Path 'C:\ps\files\Users2Unlock.csv'
 
 # Loop through each user in the CSV file
 foreach ($user in $users) {
