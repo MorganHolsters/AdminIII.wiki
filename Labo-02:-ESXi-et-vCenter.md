@@ -25,15 +25,13 @@ Les templates de machines virtuelles sont des modèles de machines virtuelles qu
 
 ## Qu'est ce que les fonctionnalités DRS et HA que vous avez activé. Ces deux fonctions dépendent de vMotion, de quoi s'agit il?
 ### vMotion
-vMotion est une technologie de VMware qui permet de déplacer en temps réel des machines virtuelles d'un serveur physique à un autre, sans interruption de service pour l'application ou le système d'exploitation hôte. vMotion est utilisé comme base pour deux fonctionnalités clés de VMware vSphere : Distributed Resource Scheduler (DRS) et High Availability (HA).
+vMotion est une technologie de VMware qui permet de déplacer en temps réel des machines virtuelles d'un serveur physique à un autre, sans interruption de service pour l'application ou le système d'exploitation hôte. vMotion est utilisé comme base pour deux fonctionnalités clés de VMware vSphere : Distributed Resource Scheduler (DRS) et High Availability (HA). Ensemble, ces fonctionnalités permettent d'améliorer la disponibilité et l'efficacité de l'environnement de virtualisation en gérant de manière automatisée la répartition et le déplacement des machines virtuelles.
 
 ### DRS
 La fonctionnalité DRS est conçue pour répartir automatiquement la charge de travail sur les différents serveurs physique d'un cluster en fonction de la configuration et des ressources de chaque serveur. Elle utilise vMotion pour déplacer dynamiquement les machines virtuelles d'un serveur à un autre afin d'équilibrer la charge de travail et d'optimiser l'utilisation des ressources.
 
 ### HA
 La fonctionnalité HA est conçue pour fournir une tolérance aux pannes en redémarrant automatiquement les machines virtuelles sur un autre serveur en cas de panne de serveur ou de perte de connexion réseau. Elle utilise également vMotion pour déplacer les machines virtuelles vers un autre serveur en cas de problème.
-
-Ensemble, ces fonctionnalités permettent d'améliorer la disponibilité et l'efficacité de l'environnement de virtualisation en gérant de manière automatisée la répartition et le déplacement des machines virtuelles.
 
 
 # Délivrable
