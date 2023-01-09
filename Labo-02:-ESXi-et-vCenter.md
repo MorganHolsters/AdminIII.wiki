@@ -35,6 +35,17 @@ La fonctionnalité HA est conçue pour fournir une tolérance aux pannes en red�
 
 
 # Délivrable
+## Pre-requis
+**Connexion VPN**
+* Telecharger OpenVPN : `https://openvpn.net/client-connect-vpn-for-windows/`
+* Importer la connexion via le fichier `[...].ovpn`
+![image](https://user-images.githubusercontent.com/64076952/211263158-0e9e32ce-7533-4078-ae60-ff378be9e08a.png)
+![image](https://user-images.githubusercontent.com/64076952/211263172-17c67e10-b2bc-4df2-be33-f123032b043a.png)
+* Charger le fichier
+* S'identifier a l'aide de son matricule (ex: HE666666) et du mot de passe fourni par mail
+
+
+
 
 # Sources 
 * https://forum.huawei.com/enterprise/en/clone-vs-template-vs-snapshot-how-to-make-the-smart-choice/thread/890775-891
