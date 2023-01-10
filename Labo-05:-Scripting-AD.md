@@ -64,7 +64,6 @@ CSV à un emplacement défini par vos soins et créer les utilisateurs définis 
   1. If username has been created without errors : User Created successfully
   2. If username exists : The username already exists + no account creation
 #>
-# Import 
 Import-Module ActiveDirectory
 $csvFile = "C:\ps\files\Users2Add.csv"
 
@@ -72,12 +71,11 @@ $users = Import-Csv $csvFile
 $failedUsers = @()
 
 foreach ($user in $users) {
-  # Check if the user already exists in AD
   if (Get-ADUser -Filter "SamAccountName -eq '$($user.Username)'" -ErrorAction SilentlyContinue) {
     $failedUsers += $user.Username
   }
   else {
-    $newUser = New-Object System.DirectoryServices.DirectoryEntry("")
+    $newUser = New-Object System.DirectoryServices.DirectoryEntry("LDAP://OU=utilisateurs,DC=L2-5,DC=lab")
     $newUser.samAccountName = $user.Username
     $newUser.givenName = $user.Name
     $newUser.sn = $user.Surname
@@ -89,7 +87,6 @@ foreach ($user in $users) {
 
     $newUser.psbase.CommitChanges()
     
-    # Add the user to the specified group
     Add-ADGroupMember -Identity $user.Group -Members $user.Username
   }
 }
@@ -119,11 +116,9 @@ Ce script importera le fichier CSV, bouclera sur chaque utilisateur, vérifiera 
   IF user has been disabled or IF username not found or is already disabled 
 #>
 
-# Import
 Import-Module ActiveDirectory
 $users = Import-Csv C:\ps\files\Users2Disable.csv
 
-#Loop through the data in the variable and use the Get-ADUser cmdlet to retrieve the user object for each username. Then, use the Set-ADUser cmdlet to disable the user account if it is not already disabled. 
 foreach ($user in $users)
 {
     $username = $user.Username
@@ -157,15 +152,12 @@ Note: The above script assumes that the CSV file has a column with a header name
   If the operation is successful, it displays a success message with the username that was unlocked. Otherwise, it displays an error message with the username.
 #>
 
-# Import the user names from the CSV file
 Import-Module ActiveDirectory
 $users = Import-Csv -Path 'C:\ps\files\Users2Unlock.csv'
 
-# Loop through each user in the CSV file
 foreach ($user in $users) {
     $username = $user.Username
 
-    # Unblock the user account
     try {
         Unlock-ADAccount -Identity $username
         Write-Host "Successfully unlocked user account: $username"
@@ -184,6 +176,11 @@ Ce script lit les noms d'utilisateur à partir d'un fichier CSV situé dans `C:\
 ### Préambule:
 ### Code:
 ### Explication:
+
+# Erreurs
+La premiere fois que le script va se lancer si on as pas   
+![image](https://user-images.githubusercontent.com/64076952/211466840-f0fcef6f-2ad5-4b75-a3d1-630e50239616.png)
+Il faut donc le lancer manuellement une premiere fois, et taper A puis enter, afin d'eviter se prompt plus tard. 
 
 # Sources:
 * https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/ee617195(v=technet.10)  
