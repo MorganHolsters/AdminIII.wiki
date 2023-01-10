@@ -9,7 +9,7 @@ Autheur(s): Morgan HOLSTERS, Gregory FALLA
 
 
 # Installation **DC** (Win SRV 2022)  
-<details>  
+
 vm1 ![image](https://user-images.githubusercontent.com/64076952/211427480-66f2ec30-c5f9-4c68-ad2f-981597229e6c.png)
 vm2 ![image](https://user-images.githubusercontent.com/64076952/211427543-fc27b80c-e00a-4a81-89b8-a019c0612af6.png)
 vm3 ![image](https://user-images.githubusercontent.com/64076952/211427726-0cfa53cc-1bbb-4d5f-ab45-c62f557c5ec9.png)
@@ -46,31 +46,31 @@ Installer les VMWare Tools pour faciliter l’intégration
 ![image](https://user-images.githubusercontent.com/64076952/211433406-3831a5f0-647b-4d72-8f19-d58536848fbd.png)
 ![image](https://user-images.githubusercontent.com/64076952/211433493-b497d0a6-e791-4dbd-a69c-20acc630349b.png)  
 restart   
-</details>
+
 
 
 # Configuration DC et Roles  
 ## Changer le nom du serveur  
-<details>  
+
 ![image](https://user-images.githubusercontent.com/64076952/211431608-cf75e5df-9285-4728-a98a-78f041d663ea.png)
 ![image](https://user-images.githubusercontent.com/64076952/211431669-221bce4d-0075-43d1-9d65-d372e1dfaf72.png)
 ![image](https://user-images.githubusercontent.com/64076952/211431798-0f16f676-69f8-4359-88f4-aad451a1ddbb.png)
-</details>  
+
 ## Configurer le bon fuseau horaire  
-<details>  
+
 ![image](https://user-images.githubusercontent.com/64076952/211431854-2f3043c0-0bd9-4aad-90a3-5d44f86816c7.png)
 ![image](https://user-images.githubusercontent.com/64076952/211431904-3fc5da88-2bd5-458e-8bb9-72e43c77be4b.png)
-</details>  
+ 
 ## adressage IP statique
-<details>  
+
 ![image](https://user-images.githubusercontent.com/64076952/211432011-9276ef31-442b-4213-8d9f-13d499e576f9.png)
 ![image](https://user-images.githubusercontent.com/64076952/211432054-893523b4-89f9-4367-8b9e-413f676be2eb.png)
 ![image](https://user-images.githubusercontent.com/64076952/211432075-a8768c6a-40e0-46d1-a826-200dec80d7a3.png)  
 ![image](https://user-images.githubusercontent.com/64076952/211432210-29d4fc4c-6add-4cfe-a26c-93badf01252e.png)
-</details>  
+  
 
 # Ajout de roles  
-<details>  
+  
 ![image](https://user-images.githubusercontent.com/64076952/211433946-2e3b8f76-6372-4e2d-af0a-b8a1397d4fae.png)
 ![image](https://user-images.githubusercontent.com/64076952/211433991-5d2a133c-d846-461e-98ef-0d8659eeabf3.png)
 ![image](https://user-images.githubusercontent.com/64076952/211434022-cd33e9c4-73ce-47ca-ab3e-7f005b097956.png)
@@ -81,9 +81,9 @@ restart
 ![image](https://user-images.githubusercontent.com/64076952/211434308-642464c8-2cbe-467a-9430-8ed63514d998.png)
 ![image](https://user-images.githubusercontent.com/64076952/211434330-7e26e70c-926b-4c68-a97f-26f912209616.png)
 ![image](https://user-images.githubusercontent.com/64076952/211434651-d73ef46b-4ce0-42a8-a37d-904490638f9a.png)
-</details>  
+
 ## Promouvoir le serveur en tant que Domain Controller
-<details>  
+ 
 ![image](https://user-images.githubusercontent.com/64076952/211434796-b044ca2f-eecd-4f40-99c6-ca0ee4c65b5f.png)
 
 ## Active Directory Domain Service
@@ -93,11 +93,11 @@ restart
 ![image](https://user-images.githubusercontent.com/64076952/211435676-87fbbb6f-42e6-4464-8a87-ab7c8586b051.png)
 ![image](https://user-images.githubusercontent.com/64076952/211435709-902ab71f-5917-42ff-aaa6-6ada4c52a588.png)
 ![image](https://user-images.githubusercontent.com/64076952/211435735-d2986eff-eff1-41bb-9810-3b42c4b2aa21.png)
-`#
-# Windows PowerShell script for AD DS Deployment
-#
 
-Import-Module ADDSDeployment
+# Windows PowerShell script for AD DS Deployment
+
+
+`Import-Module ADDSDeployment
 Install-ADDSForest `
 -CreateDnsDelegation:$false `
 -DatabasePath "C:\Windows\NTDS" `
@@ -112,7 +112,7 @@ Install-ADDSForest `
 -Force:$true`
 ![image](https://user-images.githubusercontent.com/64076952/211435861-02743343-2d56-44be-81ec-d6854f251e6c.png)
 ![image](https://user-images.githubusercontent.com/64076952/211436329-9334d001-6128-489a-8ab2-8cf947a49f27.png)
-</details>  
+ 
 ## DNS  
 ## DHCP  
 ![image](https://user-images.githubusercontent.com/64076952/211434986-be6b2181-fbb4-4db8-be3b-05ed96a7966d.png)  
@@ -126,7 +126,7 @@ Analyzes the state of domain controllers in a forest or enterprise and reports a
 
 As an end-user reporting program, dcdiag is a command-line tool that encapsulates detailed knowledge of how to identify abnormal behavior in the system. Dcdiag displays command output at the command prompt.   
 
-<details>  
+
     <summary>Resulat:</summary>
 `
 C:\Users\Administrator>dcdiag
@@ -304,10 +304,10 @@ Doing primary tests
          ......................... L2-5.lab passed test LocatorCheck
       Starting test: Intersite
          ......................... L2-5.lab passed test Intersite`
-</details>
+
 
 `dcdiag/test:DNS`   
-<details>
+
    <summary>Resultat</summary>
 `
 Directory Server Diagnosis
@@ -347,7 +347,7 @@ Doing primary tests
       Starting test: DNS
          ......................... L2-5.lab passed test DNS
 `
-</details>
+
 
 
 
