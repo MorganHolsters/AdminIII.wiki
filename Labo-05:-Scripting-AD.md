@@ -43,7 +43,7 @@ CSV à un emplacement défini par vos soins et créer les utilisateurs définis 
 > 9. `-PasswordNeverExpires` Le mot de passe n'expire pas
 > 10. `-UserMayNotChangePassword` L'utilisateur ne peut pas changer le mot de passe
 > 12. `-Path` Ex. "OU=Managers,DC=enterprise,DC=com"
-> 13. `-AccountPassword` 
+> 13. `Add-ADGroupMember` 
 > 14. ``
 > 15. ``
 > 16. ``
@@ -56,7 +56,7 @@ CSV à un emplacement défini par vos soins et créer les utilisateurs définis 
 1. Script to create a local user
 ```<#
 .SYNOPSIS
-  Create AD account based on CSV file with headers "Username", "Name", "GivenName", "Surname", "DisplayName", "Email", "OU", and "Password".
+  Create AD account based on CSV file with headers "Username", "Name", "GivenName", "Surname", "DisplayName", "Email", "OU", "Password", and "Group".
   The file path has to be "C:\ps\files\" and named "Users2Add.csv" (case sensitive)
 .DESCRIPTION
   Creates a AD account. Requires RunAsAdministrator permissions to run
@@ -66,29 +66,45 @@ CSV à un emplacement défini par vos soins et créer les utilisateurs définis 
 #>
 # Import 
 Import-Module ActiveDirectory
+$csvFile = "C:\ps\files\Users2Add.csv"
 
-#Use the Import-Csv cmdlet to read the CSV file and store the data in a variable.
-$users = Import-Csv C:\ps\files\Users2Add.csv
+$users = Import-Csv $csvFile
+$failedUsers = @()
 
-# Loop through the data in the variable and use the New-ADUser cmdlet to create a new user account for each record.
-foreach ($user in $users)
-{
-    $username = $user.Username
-    if (!(Get-ADUser -Filter "SamAccountName -eq '$username'"))
-    {
-        New-ADUser -SamAccountName $username -Name $user.Name -GivenName $user.GivenName -Surname $user.Surname -DisplayName $user.DisplayName -EmailAddress $user.Email -OrganizationalUnit $user.OU -Enabled $true -AccountPassword (ConvertTo-SecureString $user.Password -AsPlainText -Force) -ChangePasswordAtLogon $false
-        Write-Output "User Created successfully : $username ($user.Name $user.Surname)
-    }
-    else
-    {
-        Write-Warning "The username: $username already exists. Please find a new one for this user: $user.Surname $user.GivenName
-    }
+foreach ($user in $users) {
+  # Check if the user already exists in AD
+  if (Get-ADUser -Filter "SamAccountName -eq '$($user.Username)'" -ErrorAction SilentlyContinue) {
+    $failedUsers += $user.Username
+  }
+  else {
+    $newUser = New-Object System.DirectoryServices.DirectoryEntry("")
+    $newUser.samAccountName = $user.Username
+    $newUser.givenName = $user.Name
+    $newUser.sn = $user.Surname
+    $newUser.displayName = $user.DisplayName
+    $newUser.mail = $user.Email
+    $newUser.SetPassword($user.Password)
+    $newUser.psbase.InvokeSet("AccountDisabled", 0)
+    $newUser.psbase.InvokeSet("PasswordNeverExpires", $true)
+
+    $newUser.psbase.CommitChanges()
+    
+    # Add the user to the specified group
+    Add-ADGroupMember -Identity $user.Group -Members $user.Username
+  }
 }
+if ($failedUsers.Count -gt 0) {
+  Write-Output "The following users were not added because the username already exists in AD:"
+  Write-Output $failedUsers
+}
+
 <#
-Note: The above script assumes that the CSV file has columns with headers named "Username", "Name", "GivenName", "Surname", "DisplayName", "Email", "OU", and "Password". 
+Note: The above script assumes that the CSV file has columns with headers named "Username", "Name", "GivenName", "Surname", "DisplayName", "Email", "OU", "Password", and "Group". 
 #>
+
 ```
 ### Explication:
+Ce script importera le fichier CSV, bouclera sur chaque utilisateur, vérifiera si l'utilisateur existe déjà dans AD et créera un nouvel objet utilisateur AD avec les propriétés spécifiées si l'utilisateur n'existe pas. Il définira également le mot de passe pour qu'il n'expire jamais et activera le compte, puis il ajoute l'utilisateur au groupe spécifié. Si le nom d'utilisateur existe déjà dans l'AD, l'utilisateur sera ajouté au tableau des utilisateurs ayant échoué. À la fin du script, il vérifiera si des utilisateurs n'ont pas été ajoutés, et si c'est le cas, il affichera les noms des utilisateurs ayant échoué.
 ## Désactivation compte utilisateurs:
 ### Préambule:
 ### Code:
