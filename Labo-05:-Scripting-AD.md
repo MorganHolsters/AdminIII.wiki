@@ -1,6 +1,6 @@
 Autheur(s) : 
 - Morgan HOLSTERS
-- Gr&gory FALLA
+- Gregory FALLA
 
 
 
