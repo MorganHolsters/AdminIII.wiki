@@ -14,7 +14,7 @@ Autheur(s) :
 - [x] - Powershell  
 
 ### Avancement:
-- [x] - Sur base d’un CSV dont vous définissez et documentez la structure, créer
+- [] - Sur base d’un CSV dont vous définissez et documentez la structure, créer
 automatiquement des comptes utilisateurs Active Directory  
 - [x] - Sur base d’un CSV dont vous définissez et documentez la structure, désactiver
 automatiquement des comptes utilisateurs AD  
@@ -75,7 +75,7 @@ foreach ($user in $users) {
     $failedUsers += $user.Username
   }
   else {
-    $newUser = New-Object System.DirectoryServices.DirectoryEntry("LDAP://OU=utilisateurs,DC=L2-5,DC=lab")
+    $newUser = New-Object System.DirectoryServices.DirectoryEntry('LDAP://OU=utilisateurs,DC=L2-5,DC=lab')
     $newUser.samAccountName = $user.Username
     $newUser.givenName = $user.Name
     $newUser.sn = $user.Surname
@@ -122,7 +122,7 @@ $users = Import-Csv C:\ps\files\Users2Disable.csv
 foreach ($user in $users)
 {
     $username = $user.Username
-    $ADUser = Get-ADUser -Filter "SamAccountName -eq '$username'" -Properties Enabled
+    $ADUser = Get-ADUser -Filter "SamAccountName -eq '$($user.Username)'" -Properties Enabled
     if ($ADUser.Enabled -eq $true)
     {
         Set-ADUser -Identity $ADUser -Enabled $false
@@ -138,6 +138,7 @@ Note: The above script assumes that the CSV file has a column with a header name
 #>
 ```
 ### Explication:
+Le script lit un fichier CSV sur `C:\ps\files\Users2Disable.csv` et pour chaque utilisateur répertorié dans le CSV, il récupère son objet utilisateur dans l'Active Directory à l'aide de la commande `Get-ADUser`. Il vérifie ensuite si l'utilisateur est actuellement activé, si l'utilisateur est déjà désactivé ou s'il est introuvable, un message d'erreur est émis. Le cas échéant, il utilise la commande `Set-ADUser` pour désactiver l'utilisateur. 
 ## Déblocage de compte utilisateurs:
 ### Préambule:
 ### Code:
@@ -171,7 +172,7 @@ Note: The above script assumes that the CSV file has a column with a header name
 #>
 ```
 ### Explication:
-Ce script lit les noms d'utilisateur à partir d'un fichier CSV situé dans `C:\ps\files\Users2Unlock.csv`. Le fichier CSV doit contenir une colonne nommée "Username" qui contient les noms d'utilisateur dans l'AD et reactive les comptes bloqués. Le script parcourt ensuite chaque utilisateur dans le fichier CSV et utilise l'applet de commande `Unlock-ADAccount` pour déverrouiller le compte d'utilisateur. Si l'exécution de l'applet de commande réussit, elle affiche un message de réussite ; sinon, il affiche un message d'erreur  
+Ce script lit les noms d'utilisateur à partir d'un fichier CSV situé dans `C:\ps\files\Users2Unlock.csv`. Le fichier CSV doit contenir une colonne nommée "Username" qui contient les noms d'utilisateur dans l'AD et reactive les comptes bloqués. Le script parcourt ensuite chaque utilisateur dans le fichier CSV et utilise l'applet de commande `Unlock-ADAccount` pour déverrouiller le compte d'utilisateur. Si l'exécution de la commande réussit, elle affiche un message de réussite ; sinon, il affiche un message d'erreur  
 ## Modification compte utilisateurs:
 ### Préambule:
 ### Code:
