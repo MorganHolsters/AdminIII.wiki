@@ -42,7 +42,9 @@ La fonctionnalité HA est conçue pour fournir une tolérance aux pannes en red�
 ![image](https://user-images.githubusercontent.com/64076952/211263158-0e9e32ce-7533-4078-ae60-ff378be9e08a.png)   
 ![image](https://user-images.githubusercontent.com/64076952/211263172-17c67e10-b2bc-4df2-be33-f123032b043a.png)   
 * Charger le fichier
+* Se connecter au VPN 
 * S'identifier a l'aide de son matricule (ex: HE666666) et du mot de passe fourni par mail
+* Finalement il faut se rendre sur l'interface vSphere : https://vcenter.ephec-ti.lab/
 
 
 
@@ -55,4 +57,3 @@ La fonctionnalité HA est conçue pour fournir une tolérance aux pannes en red�
 * https://www.mchelgham.com/mise-en-place-dun-cluster-vsan-vsphere-ha-drs-evc-et-fault-tolerance-video/
 * https://www.vmware.com/products/vsphere/vmotion.html
 * https://docs.vmware.com/fr/VMware-vSphere/7.0/com.vmware.vsphere.vcenterhost.doc/GUID-D19EA1CB-5222-49F9-A002-4F8692B92D63.html
-* https://www.altaro.com/vmware/vmware-hot-add/
