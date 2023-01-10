@@ -307,7 +307,42 @@ Doing primary tests
 <details>
    <summary>Resultat</summary>
 `
+Directory Server Diagnosis
 
+Performing initial setup:
+   Trying to find home server...
+   Home Server = DC-2-5
+   * Identified AD Forest.
+   Done gathering initial info.
+
+Doing initial required tests
+
+   Testing server: Default-First-Site-Name\DC-2-5
+      Starting test: Connectivity
+         ......................... DC-2-5 passed test Connectivity
+
+Doing primary tests
+
+   Testing server: Default-First-Site-Name\DC-2-5
+
+      Starting test: DNS
+
+         DNS Tests are running and not hung. Please wait a few minutes...
+         ......................... DC-2-5 passed test DNS
+
+   Running partition tests on : ForestDnsZones
+
+   Running partition tests on : DomainDnsZones
+
+   Running partition tests on : Schema
+
+   Running partition tests on : Configuration
+
+   Running partition tests on : L2-5
+
+   Running enterprise tests on : L2-5.lab
+      Starting test: DNS
+         ......................... L2-5.lab passed test DNS
 `
 </details>
 
