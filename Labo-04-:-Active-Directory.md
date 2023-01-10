@@ -121,7 +121,10 @@ Install-ADDSForest `
 ## DFS Replication  
 
 ## Testing DC  
-CMD : `dcdiag`  
+CMD : `dcdiag` =
+Analyzes the state of domain controllers in a forest or enterprise and reports any problems to help in troubleshooting.
+
+As an end-user reporting program, dcdiag is a command-line tool that encapsulates detailed knowledge of how to identify abnormal behavior in the system. Dcdiag displays command output at the command prompt.   
 
 <details>  
     <summary>Resulat:</summary>
@@ -348,9 +351,44 @@ Doing primary tests
 
 
 
+# Gestion de l'AD via l'ADUC (Active Directory Users and Computer)
 
+![image](https://user-images.githubusercontent.com/64076952/211439563-87386b75-da21-4b9a-8c88-f14f5fb6404d.png)
+![image](https://user-images.githubusercontent.com/64076952/211439741-ff9fa080-0361-4340-af69-b57fe47a25b7.png)
+
+user creation  
+![image](https://user-images.githubusercontent.com/64076952/211439904-8f796ffc-4007-4d8b-b370-4d96d96a5c91.png)
+![image](https://user-images.githubusercontent.com/64076952/211439917-ec16b315-c85a-4518-9979-ef776fe12c64.png)
+
+group creation  
+![image](https://user-images.githubusercontent.com/64076952/211440034-641e8b8d-e218-4302-8a2f-8926072ce631.png)
+![image](https://user-images.githubusercontent.com/64076952/211440057-e5577f5d-3a9e-41bb-b086-a7fbd6ad538c.png)
+![image](https://user-images.githubusercontent.com/64076952/211440133-10d8aebe-1283-437d-a0e9-07fb1704672f.png)
+![image](https://user-images.githubusercontent.com/64076952/211440165-da71ed75-836d-43e2-a729-16d57dcf741a.png)
+![image](https://user-images.githubusercontent.com/64076952/211440204-c6330d32-89ce-4d8d-92b4-9ac089e355cc.png)
+![image](https://user-images.githubusercontent.com/64076952/211440222-6a5afa3a-63d6-4d63-a93c-e81bc8b76d60.png)
+![image](https://user-images.githubusercontent.com/64076952/211440240-b136bf28-ee49-43ad-ba81-d5ca221401e1.png)
+![image](https://user-images.githubusercontent.com/64076952/211440265-6f1a52f6-1f52-45e2-a17a-f12d40e46974.png)
+![image](https://user-images.githubusercontent.com/64076952/211440279-b05497e4-1010-4018-8ad9-86121495804c.png)
+
+add computer to OU
+![image](https://user-images.githubusercontent.com/64076952/211440388-08a3180d-2773-4900-8525-756d55f9f88a.png)
+![image](https://user-images.githubusercontent.com/64076952/211440455-745f6052-c7a6-40a3-91d0-c95a8f857b19.png)
+
+
+
+
+
+
+
+
+
+
+# on hold
 ![image](https://user-images.githubusercontent.com/64076952/211404045-cba88053-d20f-49cb-9fbb-c148f2790dcc.png)
 ![image](https://user-images.githubusercontent.com/64076952/211421945-75b48967-1fd9-441c-b1da-126bfce9eeb3.png)
+![image](https://user-images.githubusercontent.com/64076952/211439822-0ed36de7-8edf-466a-86f7-98753ac47117.png)
+
 
 
 # Erreurs
