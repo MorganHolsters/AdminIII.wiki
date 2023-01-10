@@ -40,6 +40,11 @@ rdp1 ![image](https://user-images.githubusercontent.com/64076952/211431608-cf75e
 
 
 Installer les VMWare Tools pour faciliter l’intégration
+![image](https://user-images.githubusercontent.com/64076952/211433324-6d7cfeb0-ad21-4b5b-beeb-aff79a02618b.png)
+![image](https://user-images.githubusercontent.com/64076952/211433406-3831a5f0-647b-4d72-8f19-d58536848fbd.png)
+![image](https://user-images.githubusercontent.com/64076952/211433493-b497d0a6-e791-4dbd-a69c-20acc630349b.png)  
+restart 
+
 
 # Configuration DC et Roles
 ## Changer le nom du serveur
@@ -54,7 +59,7 @@ Installer les VMWare Tools pour faciliter l’intégration
 ## adressage IP statique
 ![image](https://user-images.githubusercontent.com/64076952/211432011-9276ef31-442b-4213-8d9f-13d499e576f9.png)
 ![image](https://user-images.githubusercontent.com/64076952/211432054-893523b4-89f9-4367-8b9e-413f676be2eb.png)
-![image](https://user-images.githubusercontent.com/64076952/211432075-a8768c6a-40e0-46d1-a826-200dec80d7a3.png)
+![image](https://user-images.githubusercontent.com/64076952/211432075-a8768c6a-40e0-46d1-a826-200dec80d7a3.png)  
 ![image](https://user-images.githubusercontent.com/64076952/211432210-29d4fc4c-6add-4cfe-a26c-93badf01252e.png)
 
 
