@@ -63,13 +63,237 @@ restart
 ![image](https://user-images.githubusercontent.com/64076952/211432210-29d4fc4c-6add-4cfe-a26c-93badf01252e.png)
 
 
+# Ajout de roles
+![image](https://user-images.githubusercontent.com/64076952/211433946-2e3b8f76-6372-4e2d-af0a-b8a1397d4fae.png)
+![image](https://user-images.githubusercontent.com/64076952/211433991-5d2a133c-d846-461e-98ef-0d8659eeabf3.png)
+![image](https://user-images.githubusercontent.com/64076952/211434022-cd33e9c4-73ce-47ca-ab3e-7f005b097956.png)
+![image](https://user-images.githubusercontent.com/64076952/211434137-5eb75cd2-7efb-4497-a9d4-64e2981a5ea5.png)
+![image](https://user-images.githubusercontent.com/64076952/211434221-8852e213-6e72-476e-9bb9-32875ff2b4c1.png)
+![image](https://user-images.githubusercontent.com/64076952/211434278-0217858f-2fb4-4a27-b6db-09ddf2898514.png)
+![image](https://user-images.githubusercontent.com/64076952/211434297-beb8c1a3-ab49-478c-9ead-8386c2a0dec9.png)
+![image](https://user-images.githubusercontent.com/64076952/211434308-642464c8-2cbe-467a-9430-8ed63514d998.png)
+![image](https://user-images.githubusercontent.com/64076952/211434330-7e26e70c-926b-4c68-a97f-26f912209616.png)
+![image](https://user-images.githubusercontent.com/64076952/211434651-d73ef46b-4ce0-42a8-a37d-904490638f9a.png)
+
+## Promouvoir le serveur en tant que Domain Controller
+![image](https://user-images.githubusercontent.com/64076952/211434796-b044ca2f-eecd-4f40-99c6-ca0ee4c65b5f.png)
 
 ## Active Directory Domain Service
+![image](https://user-images.githubusercontent.com/64076952/211435202-5bb595f1-f64b-498e-8451-d1abf32050b7.png)
+![image](https://user-images.githubusercontent.com/64076952/211435583-66e18c96-31f2-46d8-8f31-d888c573f8f4.png)
+![image](https://user-images.githubusercontent.com/64076952/211435622-75cf7474-d3c9-40af-8fb7-540fda69cce2.png)
+![image](https://user-images.githubusercontent.com/64076952/211435676-87fbbb6f-42e6-4464-8a87-ab7c8586b051.png)
+![image](https://user-images.githubusercontent.com/64076952/211435709-902ab71f-5917-42ff-aaa6-6ada4c52a588.png)
+![image](https://user-images.githubusercontent.com/64076952/211435735-d2986eff-eff1-41bb-9810-3b42c4b2aa21.png)
+`#
+# Windows PowerShell script for AD DS Deployment
+#
+
+Import-Module ADDSDeployment
+Install-ADDSForest `
+-CreateDnsDelegation:$false `
+-DatabasePath "C:\Windows\NTDS" `
+-DomainMode "WinThreshold" `
+-DomainName "L2-5.lab" `
+-DomainNetbiosName "L2-5" `
+-ForestMode "WinThreshold" `
+-InstallDns:$true `
+-LogPath "C:\Windows\NTDS" `
+-NoRebootOnCompletion:$false `
+-SysvolPath "C:\Windows\SYSVOL" `
+-Force:$true`
+![image](https://user-images.githubusercontent.com/64076952/211435861-02743343-2d56-44be-81ec-d6854f251e6c.png)
+![image](https://user-images.githubusercontent.com/64076952/211436329-9334d001-6128-489a-8ab2-8cf947a49f27.png)
+
 ## DNS
 ## DHCP
+![image](https://user-images.githubusercontent.com/64076952/211434986-be6b2181-fbb4-4db8-be3b-05ed96a7966d.png)
+
 ## DFS Namespaces
 ## DFS Replication
-## Promouvoir le serveur en tant que Domain Controller
+
+## Testing DC
+CMD : `dcdiag`  
+
+<details>
+    <summary>Resulat:</summary>
+`
+C:\Users\Administrator>dcdiag
+Directory Server Diagnosis
+
+Performing initial setup:
+   Trying to find home server...
+   Home Server = DC-2-5
+   * Identified AD Forest.
+   Done gathering initial info.
+
+Doing initial required tests
+
+   Testing server: Default-First-Site-Name\DC-2-5
+      Starting test: Connectivity
+         ......................... DC-2-5 passed test Connectivity
+
+Doing primary tests
+
+   Testing server: Default-First-Site-Name\DC-2-5
+      Starting test: Advertising
+         ......................... DC-2-5 passed test Advertising
+      Starting test: FrsEvent
+         ......................... DC-2-5 passed test FrsEvent
+      Starting test: DFSREvent
+         There are warning or error events within the last 24 hours after the SYSVOL has been shared.  Failing SYSVOL
+         replication problems may cause Group Policy problems.
+         ......................... DC-2-5 failed test DFSREvent
+      Starting test: SysVolCheck
+         ......................... DC-2-5 passed test SysVolCheck
+      Starting test: KccEvent
+         A warning event occurred.  EventID: 0x80000BEB
+            Time Generated: 01/10/2023   09:45:11
+            Event String:
+            The directory has been configured to not enforce per-attribute authorization during LDAP add operations. Warning events will be logged, but no requests will be blocked.
+         A warning event occurred.  EventID: 0x80000BEE
+            Time Generated: 01/10/2023   09:45:11
+            Event String:
+            The directory has been configured to allow implicit owner privileges when initially setting or modifying the nTSecurityDescriptor attribute during LDAP add and modify operations. Warning events will be logged, but no requests will be blocked.
+         A warning event occurred.  EventID: 0x80000B46
+            Time Generated: 01/10/2023   09:45:21
+            Event String:
+            The security of this directory server can be significantly enhanced by configuring the server to reject SASL (Negotiate, Kerberos, NTLM, or Digest) LDAP binds that do not request signing (integrity verification) and LDAP simple binds that are performed on a clear text (non-SSL/TLS-encrypted) connection.  Even if no clients are using such binds, configuring the server to reject them will improve the security of this server.
+         A warning event occurred.  EventID: 0x80000BE1
+            Time Generated: 01/10/2023   09:45:21
+            Event String:
+            The security of this directory server can be significantly enhanced by configuring the server to enforce  validation of Channel Binding Tokens received in LDAP bind requests sent over LDAPS connections. Even if  no clients are issuing LDAP bind requests over LDAPS, configuring the server to validate Channel Binding  Tokens will improve the security of this server.
+         A warning event occurred.  EventID: 0x80000734
+            Time Generated: 01/10/2023   09:45:57
+            Event String:
+            The local domain controller could not connect with the following domain controller hosting the following directory partition to resolve distinguished names.
+         ......................... DC-2-5 passed test KccEvent
+      Starting test: KnowsOfRoleHolders
+         ......................... DC-2-5 passed test KnowsOfRoleHolders
+      Starting test: MachineAccount
+         ......................... DC-2-5 passed test MachineAccount
+      Starting test: NCSecDesc
+         ......................... DC-2-5 passed test NCSecDesc
+      Starting test: NetLogons
+         ......................... DC-2-5 passed test NetLogons
+      Starting test: ObjectsReplicated
+         ......................... DC-2-5 passed test ObjectsReplicated
+      Starting test: Replications
+         ......................... DC-2-5 passed test Replications
+      Starting test: RidManager
+         ......................... DC-2-5 passed test RidManager
+      Starting test: Services
+         ......................... DC-2-5 passed test Services
+      Starting test: SystemLog
+         A warning event occurred.  EventID: 0x0000002F
+            Time Generated: 01/10/2023   09:08:26
+            Event String:
+            Time Provider NtpClient: No valid response has been received from manually configured peer time.windows.com,0x8 after 8 attempts to contact it. This peer will be discarded as a time source and NtpClient will attempt to discover a new peer with this DNS name. The error was: The peer is unreachable.
+         A warning event occurred.  EventID: 0x00002720
+            Time Generated: 01/10/2023   09:12:36
+            Event String:
+            The application-specific permission settings do not grant Local Launch permission for the COM Server application with CLSID
+         A warning event occurred.  EventID: 0x0000002F
+            Time Generated: 01/10/2023   09:14:54
+            Event String:
+            Time Provider NtpClient: No valid response has been received from manually configured peer time.windows.com,0x8 after 8 attempts to contact it. This peer will be discarded as a time source and NtpClient will attempt to discover a new peer with this DNS name. The error was: The peer is unreachable.
+         A warning event occurred.  EventID: 0x000727A5
+            Time Generated: 01/10/2023   09:17:39
+            Event String: The WinRM service is not listening for WS-Management requests.
+         A warning event occurred.  EventID: 0x00002720
+            Time Generated: 01/10/2023   09:18:45
+            Event String:
+            The application-specific permission settings do not grant Local Launch permission for the COM Server application with CLSID
+         A warning event occurred.  EventID: 0x0000002F
+            Time Generated: 01/10/2023   09:21:51
+            Event String:
+            Time Provider NtpClient: No valid response has been received from manually configured peer time.windows.com,0x8 after 8 attempts to contact it. This peer will be discarded as a time source and NtpClient will attempt to discover a new peer with this DNS name. The error was: The peer is unreachable.
+         A warning event occurred.  EventID: 0x000003F6
+            Time Generated: 01/10/2023   09:43:47
+            Event String:
+            Name resolution for the name _ldap._tcp.dc._msdcs.L2-5.lab. timed out after none of the configured DNS servers responded.
+         A warning event occurred.  EventID: 0x000003F6
+            Time Generated: 01/10/2023   09:45:20
+            Event String:
+            Name resolution for the name _ldap._tcp.dc._msdcs.L2-5.lab. timed out after none of the configured DNS servers responded.
+         A warning event occurred.  EventID: 0x000003F6
+            Time Generated: 01/10/2023   09:45:38
+            Event String:
+            Name resolution for the name _ldap._tcp.dc._msdcs.L2-5.lab. timed out after none of the configured DNS servers responded.
+         A warning event occurred.  EventID: 0x000727AA
+            Time Generated: 01/10/2023   09:45:44
+            Event String: The WinRM service failed to create the following SPNs: WSMAN/DC-2-5.L2-5.lab; WSMAN/DC-2-5.
+         A warning event occurred.  EventID: 0x00002724
+            Time Generated: 01/10/2023   09:45:55
+            Event String:
+            This computer has at least one dynamically assigned IPv6 address.For reliable DHCPv6 server operation, you should use only static IPv6 addresses.
+         A warning event occurred.  EventID: 0x0000000C
+            Time Generated: 01/10/2023   09:45:54
+            Event String:
+            Time Provider NtpClient: This machine is configured to use the domain hierarchy to determine its time source, but it is the AD PDC emulator for the domain at the root of the forest, so there is no machine above it in the domain hierarchy to use as a time source. It is recommended that you either configure a reliable time service in the root domain, or manually configure the AD PDC to synchronize with an external time source. Otherwise, this machine will function as the authoritative time source in the domain hierarchy. If an external time source is not configured or used for this computer, you may choose to disable the NtpClient.
+         An error event occurred.  EventID: 0x00000423
+            Time Generated: 01/10/2023   09:45:55
+            Event String: The DHCP service failed to see a directory server for authorization.
+         An error event occurred.  EventID: 0x00000416
+            Time Generated: 01/10/2023   09:45:55
+            Event String:
+            The DHCP/BINL service on the local machine, belonging to the Windows Administrative domain L2-5.lab, has determined that it is not authorized to start.  It has stopped servicing clients.  The following are some possible reasons for this:
+         An error event occurred.  EventID: 0x00000423
+            Time Generated: 01/10/2023   09:45:55
+            Event String: The DHCP service failed to see a directory server for authorization.
+         A warning event occurred.  EventID: 0x0000000C
+            Time Generated: 01/10/2023   09:46:39
+            Event String:
+            Time Provider NtpClient: This machine is configured to use the domain hierarchy to determine its time source, but it is the AD PDC emulator for the domain at the root of the forest, so there is no machine above it in the domain hierarchy to use as a time source. It is recommended that you either configure a reliable time service in the root domain, or manually configure the AD PDC to synchronize with an external time source. Otherwise, this machine will function as the authoritative time source in the domain hierarchy. If an external time source is not configured or used for this computer, you may choose to disable the NtpClient.
+         A warning event occurred.  EventID: 0x00001796
+            Time Generated: 01/10/2023   09:47:47
+            Event String:
+            Microsoft Windows Server has detected that NTLM authentication is presently being used between clients and this server. This event occurs once per boot of the server on the first time a client uses NTLM with this server.
+         A warning event occurred.  EventID: 0x00002720
+            Time Generated: 01/10/2023   09:48:13
+            Event String:
+            The application-specific permission settings do not grant Local Launch permission for the COM Server application with CLSID
+         ......................... DC-2-5 failed test SystemLog
+      Starting test: VerifyReferences
+         ......................... DC-2-5 passed test VerifyReferences
+
+
+   Running partition tests on : ForestDnsZones
+      Starting test: CheckSDRefDom
+         ......................... ForestDnsZones passed test CheckSDRefDom
+      Starting test: CrossRefValidation
+         ......................... ForestDnsZones passed test CrossRefValidation
+
+   Running partition tests on : DomainDnsZones
+      Starting test: CheckSDRefDom
+         ......................... DomainDnsZones passed test CheckSDRefDom
+      Starting test: CrossRefValidation
+         ......................... DomainDnsZones passed test CrossRefValidation
+
+   Running partition tests on : Schema
+      Starting test: CheckSDRefDom
+         ......................... Schema passed test CheckSDRefDom
+      Starting test: CrossRefValidation
+         ......................... Schema passed test CrossRefValidation
+
+   Running partition tests on : Configuration
+      Starting test: CheckSDRefDom
+         ......................... Configuration passed test CheckSDRefDom
+      Starting test: CrossRefValidation
+         ......................... Configuration passed test CrossRefValidation
+
+   Running partition tests on : L2-5
+      Starting test: CheckSDRefDom
+         ......................... L2-5 passed test CheckSDRefDom
+      Starting test: CrossRefValidation
+         ......................... L2-5 passed test CrossRefValidation
+
+   Running enterprise tests on : L2-5.lab
+      Starting test: LocatorCheck
+         ......................... L2-5.lab passed test LocatorCheck
+      Starting test: Intersite
+         ......................... L2-5.lab passed test Intersite`
+</details>
 
 
 
