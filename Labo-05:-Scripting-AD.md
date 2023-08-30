@@ -14,17 +14,17 @@ Autheur(s) :
 - [x] - Powershell  
 
 ### Avancement:
-- [ ] - Sur base d’un CSV dont vous définissez et documentez la structure, créer
+- [x] - Sur base d’un CSV dont vous définissez et documentez la structure, créer
 automatiquement des comptes utilisateurs Active Directory  
 - [x] - Sur base d’un CSV dont vous définissez et documentez la structure, désactiver
 automatiquement des comptes utilisateurs AD  
 - [x] - Débloquer facilement le compte d’un utilisateur ayant dépassé le nombre de
 tentatives de login erroné  
-- [ ] - Sur base d’un CSV dont vous définissez et documentez la structure, modifier
+- [x] - Sur base d’un CSV dont vous définissez et documentez la structure, modifier
 automatiquement des informations sur des comptes utilisateur  
 
 ### Automatisations:
-- [ ] - Créez une tâche automatisée sur votre serveur pour que le script de création des utilisateurs
+- [x] - Créez une tâche automatisée sur votre serveur pour que le script de création des utilisateurs
 tourne automatiquement toutes les heures. Ce script devra automatiquement récupérer le
 CSV à un emplacement défini par vos soins et créer les utilisateurs définis par ce CSV.  
 
