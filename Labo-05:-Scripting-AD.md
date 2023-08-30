@@ -14,7 +14,7 @@ Autheur(s) :
 - [x] - Powershell  
 
 ### Avancement:
-- [] - Sur base d’un CSV dont vous définissez et documentez la structure, créer
+- [ ] - Sur base d’un CSV dont vous définissez et documentez la structure, créer
 automatiquement des comptes utilisateurs Active Directory  
 - [x] - Sur base d’un CSV dont vous définissez et documentez la structure, désactiver
 automatiquement des comptes utilisateurs AD  
@@ -56,52 +56,54 @@ CSV à un emplacement défini par vos soins et créer les utilisateurs définis 
 1. Script to create a local user
 ```<#
 .SYNOPSIS
-  Create AD account based on CSV file with headers "Username", "Name", "GivenName", "Surname", "DisplayName", "Email", "OU", "Password", and "Group".
+Create AD account based on CSV file with headers "Username", "Prenom", "Nom", "Password".
   The file path has to be "C:\ps\files\" and named "Users2Add.csv" (case sensitive)
 .DESCRIPTION
   Creates a AD account. Requires RunAsAdministrator permissions to run
 .OUTPUTS
-  1. If username has been created without errors : User Created successfully
-  2. If username exists : The username already exists + no account creation
+  1. If username has been created without errors : Création de l'utilisateur : xxx
+  2. If username exists : L'identifiant $UtilisateurUsername existe déjà dans l'AD
 #>
 Import-Module ActiveDirectory
-$csvFile = "C:\ps\files\Users2Add.csv"
+$CSVFile = "C:\ps\files\Users2Add.csv"
+$CSVData = Import-CSV -Path $CSVFile -Delimiter ";" -Encoding UTF8
 
-$users = Import-Csv $csvFile
-$failedUsers = @()
+Foreach($Utilisateur in $CSVData){
+    $UtilisateurUsername = $Utilisateur.Username
+    $UtilisateurPrenom = $Utilisateur.Prenom
+    $UtilisateurNom = $Utilisateur.Nom
+    $UtilisateurPassword = $Utilisateur.Password
 
-foreach ($user in $users) {
-  if (Get-ADUser -Filter "SamAccountName -eq '$($user.Username)'" -ErrorAction SilentlyContinue) {
-    $failedUsers += $user.Username
-  }
-  else {
-    $newUser = New-Object System.DirectoryServices.DirectoryEntry('LDAP://OU=utilisateurs,DC=L2-5,DC=lab')
-    $newUser.samAccountName = $user.Username
-    $newUser.givenName = $user.Name
-    $newUser.sn = $user.Surname
-    $newUser.displayName = $user.DisplayName
-    $newUser.mail = $user.Email
-    $newUser.SetPassword($user.Password)
-    $newUser.psbase.InvokeSet("AccountDisabled", 0)
-    $newUser.psbase.InvokeSet("PasswordNeverExpires", $true)
+   if (Get-ADUser -Filter {SamAccountName -eq $UtilisateurUsername})
+   {
+      # Error in case the user is already present
+      Write-Warning "L'identifiant $UtilisateurUsername existe déjà dans l'AD"
+   }
+   else
+   {
+             # Else creates user
+             New-ADUser -Name "$UtilisateurNom $UtilisateurPrenom" `
+                    -DisplayName "$UtilisateurNom $UtilisateurPrenom" `
+                    -GivenName $UtilisateurPrenom `
+                    -Surname $UtilisateurNom `
+                    -SamAccountName $UtilisateurUsername `
+                    -Path "OU=utilisateurs,DC=EPHEC,DC=local" `
+                    -AccountPassword(ConvertTo-SecureString $UtilisateurPassword -AsPlainText -Force) `
+                    -ChangePasswordAtLogon $false `
+                    -PasswordNeverExpires $true `
+                    -Enabled $true
 
-    $newUser.psbase.CommitChanges()
-    
-    Add-ADGroupMember -Identity $user.Group -Members $user.Username
-  }
-}
-if ($failedUsers.Count -gt 0) {
-  Write-Output "The following users were not added because the username already exists in AD:"
-  Write-Output $failedUsers
+        Write-Output "Création de l'utilisateur : $UtilisateurUsername ($UtilisateurNom $UtilisateurPrenom)"
+   }
 }
 
 <#
-Note: The above script assumes that the CSV file has columns with headers named "Username", "Name", "GivenName", "Surname", "DisplayName", "Email", "OU", "Password", and "Group". 
+Note: The above script assumes that the CSV file has columns with headers named "Username", "Prenom", "Nom", "Password". 
 #>
 
 ```
 ### Explication:
-Ce script importera le fichier CSV, bouclera sur chaque utilisateur, vérifiera si l'utilisateur existe déjà dans AD et créera un nouvel objet utilisateur AD avec les propriétés spécifiées si l'utilisateur n'existe pas. Il définira également le mot de passe pour qu'il n'expire jamais et activera le compte, puis il ajoute l'utilisateur au groupe spécifié. Si le nom d'utilisateur existe déjà dans l'AD, l'utilisateur sera ajouté au tableau des utilisateurs ayant échoué. À la fin du script, il vérifiera si des utilisateurs n'ont pas été ajoutés, et si c'est le cas, il affichera les noms des utilisateurs ayant échoué.
+Ce script importera le fichier CSV, bouclera sur chaque utilisateur, vérifiera si l'utilisateur existe déjà dans AD et créera un nouvel objet utilisateur AD avec les propriétés spécifiées si l'utilisateur n'existe pas. Il définira également le mot de passe pour qu'il n'expire jamais et activera le compte, puis il ajoute l'utilisateur dans l'OU utilisateurs. Si le nom d'utilisateur existe déjà dans l'AD, l'utilisateur sera ajouté au tableau des utilisateurs ayant échoué. À la fin du script, il vérifiera si des utilisateurs n'ont pas été ajoutés, et si c'est le cas, il affichera les noms des utilisateurs ayant échoué.
 ## Désactivation compte utilisateurs:
 ### Préambule:
 ### Code:
@@ -131,7 +133,7 @@ foreach ($user in $users)
     else
     {
         Write-Output "Error: either $username was not found or it is already disabled"
-    }
+    }D
 }
 <#
 Note: The above script assumes that the CSV file has a column with a header named "Username". 
