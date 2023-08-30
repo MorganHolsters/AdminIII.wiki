@@ -177,8 +177,53 @@ Note: The above script assumes that the CSV file has a column with a header name
 Ce script lit les noms d'utilisateur à partir d'un fichier CSV situé dans `C:\ps\files\Users2Unlock.csv`. Le fichier CSV doit contenir une colonne nommée "Username" qui contient les noms d'utilisateur dans l'AD et reactive les comptes bloqués. Le script parcourt ensuite chaque utilisateur dans le fichier CSV et utilise l'applet de commande `Unlock-ADAccount` pour déverrouiller le compte d'utilisateur. Si l'exécution de la commande réussit, elle affiche un message de réussite ; sinon, il affiche un message d'erreur  
 ## Modification compte utilisateurs:
 ### Préambule:
+Ce script est utilisé pour gérer les changements de compte d'utilisateur dans un fichier CSV.
+La structure du fichier CSV est la suivante: "Username", "NewFirstName", "NewLastName", "NewUsername"
 ### Code:
+Import-Module ActiveDirectory
+
+$CSVFile = "C:\ps\files\Users2Modify.csv"
+
+$users = Import-Csv -Path $CSVFile -Delimiter ";" -Header "Username", "NewFirstName", "NewLastName", "NewUsername"
+
+Foreach($user in $users) {
+    $Username= $user.Username
+    $NewFirstName= $user.NewFirstName
+    $NewLastName= $user.NewLastName
+    $NewUsername= $user.NewUsername
+
+    if (Get-ADUser -Filter {SamAccountName -eq $Username}) {
+        try {
+            Set-ADUser -Identity (Get-ADUser -Filter {SamAccountName -eq $Username}) -GivenName $NewFirstName -Surname $NewLastName -SamAccountName $NewUsername
+            Write-Host "$Username has been modified"
+        }
+        catch {
+            Write-Host "An error occurred while modifying $Username"
+        }
+    }
+    else {
+        Write-Host "No user: $Username"
+    }
+}
 ### Explication:
+Ce script PowerShell utilise un fichier CSV pour mettre à jour les comptes d'utilisateurs dans Active Directory. Le fichier CSV doit contenir les colonnes "Username" (nom d'utilisateur actuel), "NewFirstName" (nouveau prénom), "NewLastName" (nouveau nom de famille), et "NewUsername" (nouveau nom d'utilisateur). Il importe les données du fichier, vérifie si chaque utilisateur existe dans Active Directory, et tente de mettre à jour leurs informations en utilisant la commande Set-ADUser. En cas de succès, il affiche un message de confirmation, sinon, il signale une erreur. Si un utilisateur n'est pas trouvé dans Active Directory, le script en informe également. En résumé, ce script simplifie la gestion des modifications de comptes d'utilisateurs dans Active Directory à partir d'un fichier CSV.
+
+# Automatisation
+Allez dans le Planificateur de tâches.
+![image](https://github.com/MorganHolsters/AdminIII/assets/64076952/e6debc4b-d378-4dae-935c-5de0be86504f)
+Dans 'Actions', allez sur 'Créer une tâche...'
+![image](https://github.com/MorganHolsters/AdminIII/assets/64076952/9c3830f4-0210-468c-82c7-c346a800c40c)
+Ensuite dans 'Général', donnez un nom à la tâche, de préférence un nom en rapport avec la tâche et ajoutez une description si nécessaire, et enfin sélectionnez 'Exécuter même si l'utilisateur n'est pas connecté'.
+![image](https://github.com/MorganHolsters/AdminIII/assets/64076952/1923f60d-608b-4e39-a482-3f56b23281b2)
+Mettez les paramètres pour votre tâche (dire ce qu'on a mis???) et cliquez sur 'OK'.
+![image](https://github.com/MorganHolsters/AdminIII/assets/64076952/6fe7466a-3297-4a40-9ff5-fb6e70a2b42f)
+![image](https://github.com/MorganHolsters/AdminIII/assets/64076952/a21a9788-564f-4f91-90ea-287654ad180f)
+Allez dans 'Actions' et cliquez sur 'Nouveau...', choisissez l'action à exécuter et ensuite ajoutez le chemin vers le bon script. Attention dans 'Programme/script' le chemin doit être celui du PowerShell et dans 'Ajouter des arguments (facultatifs)', mettez le chemin absolu du script en question. Après tout cela, cliquez sur 'OK'.
+![image](https://github.com/MorganHolsters/AdminIII/assets/64076952/eec38a92-cca0-4b9f-9992-5d9d1343c29a)
+Allez dans 'Paramètres' et décochez 'Arrêter la tâche si elle s'exécute plus'. Cliquez sur 'OK' si le reste convient.
+![image](https://github.com/MorganHolsters/AdminIII/assets/64076952/dfca9a39-4e94-4117-a031-f684722e9438)
+Il vous sera demandé d'entrer votre identifiant admin et votre mot de passe.
+Vérifiez dans le résumé du 'Planificateur de tâches' si votre tâche s'y trouve et est active.
 
 # Erreurs
 La premiere fois que le script va se lancer si on as pas   
